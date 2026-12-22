@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /api/
 
 Sitemap: https://nurislamoutreach-collab.github.io/sitemap.xml

@@ -1290,7 +1290,7 @@
     function renderInlineReviews(panel, data) {
       var revs = data.reviews || [];
       var total = revs.length;
-      var cnt = { 5: 0, 4: 0, 3: 0 };
+      var cnt = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
       revs.forEach(function (r) { cnt[r.rating] = (cnt[r.rating] || 0) + 1; });
       var score = Number(data.rating || 0).toFixed(1);
 
@@ -1308,6 +1308,8 @@
             '<button type="button" class="ex-rchip" data-rv-star="5">5★ (' + (cnt[5] || 0) + ')</button>' +
             (cnt[4] ? '<button type="button" class="ex-rchip" data-rv-star="4">4★ (' + cnt[4] + ')</button>' : '') +
             (cnt[3] ? '<button type="button" class="ex-rchip" data-rv-star="3">3★ (' + cnt[3] + ')</button>' : '') +
+            (cnt[2] ? '<button type="button" class="ex-rchip" data-rv-star="2">2★ (' + cnt[2] + ')</button>' : '') +
+            (cnt[1] ? '<button type="button" class="ex-rchip" data-rv-star="1">1★ (' + cnt[1] + ')</button>' : '') +
           '</div>' +
           '<span class="ex-demo-note">Демо-контент прототипа</span>' +
         '</div>' +
@@ -1369,7 +1371,7 @@
       setInlineOpen(card, true);
       if (panel.getAttribute('data-loaded') === '1') return;
       if (revCache[slug]) { renderInlineReviews(panel, revCache[slug]); return; }
-      panel.innerHTML = '<div class="rc-ir-loading">Загружаем 20 отзывов по ВНЖ…</div>';
+      panel.innerHTML = '<div class="rc-ir-loading">Загружаем отзывы по ВНЖ…</div>';
       fetch('/api/reviews/' + encodeURIComponent(slug)).then(function (r) { return r.json(); }).then(function (data) {
         if (data && data.reviews) {
           revCache[slug] = data;
@@ -1529,6 +1531,43 @@
     }
   }
 
+
+  function initNavDrops() {
+    document.querySelectorAll(".ex-nav-group .ex-nav-trigger").forEach(function (btn) {
+      if (btn.getAttribute("data-nav-bound")) return;
+      btn.setAttribute("data-nav-bound", "1");
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var grp = btn.closest(".ex-nav-group");
+        var wasOpen = grp.classList.contains("is-open");
+        document.querySelectorAll(".ex-nav-group.is-open").forEach(function (g) {
+          g.classList.remove("is-open");
+          var b = g.querySelector(".ex-nav-trigger");
+          if (b) b.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          grp.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".ex-nav-group")) {
+        document.querySelectorAll(".ex-nav-group.is-open").forEach(function (g) {
+          g.classList.remove("is-open");
+          var b = g.querySelector(".ex-nav-trigger");
+          if (b) b.setAttribute("aria-expanded", "false");
+        });
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".ex-nav-group.is-open").forEach(function (g) { g.classList.remove("is-open"); });
+      }
+    });
+  }
+
   function init() {
     initChrome();
     initRank();
@@ -1545,6 +1584,7 @@
     initCompanyBudgetCalc();
     initCompanyProfile();
     initLeadForms();
+    initNavDrops();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
