@@ -377,7 +377,7 @@
           }).join('') + '</tr></thead><tbody>' +
           row('Место в общем рейтинге', function (c) { return '<b>№ ' + c.rank + '</b>'; }) +
           row('Оценка клиентов', function (c) { return '<b>' + Number(c.rating).toFixed(1) + '</b> / 5'; }) +
-          row('Количество отзывов', function (c) { return c.revs + ' по ВНЖ'; }) +
+          row('Количество отзывов', function (c) { return c.revs + ' шт.'; }) +
           row('Стоимость «от»', function (c) { return escHtml(c.priceLabel); }) +
           row('Срок оформления', function (c) { return escHtml(c.termLabel); }) +
           row('Стран работы', function (c) { return c.countries; }) +

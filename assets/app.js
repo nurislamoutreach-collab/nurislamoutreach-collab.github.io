@@ -1297,7 +1297,7 @@
       var html = '<div class="rc-ir-box">' +
         '<div class="rc-ir-top">' +
           '<div class="rc-ir-title">' + (data.logo ? '<img src="' + escHtml(data.logo) + '" alt="" width="34" height="34">' : '') +
-            '<div><b>Отзывы о ВНЖ — ' + escHtml(data.name) + '</b><span>' + total + ' ' + pluralRu(total, 'отзыв', 'отзыва', 'отзывов') + ' по направлению ВНЖ · открыты прямо под карточкой</span></div>' +
+            '<div><b>Отзывы клиентов — ' + escHtml(data.name) + '</b><span>' + total + ' ' + pluralRu(total, 'отзыв', 'отзыва', 'отзывов') + ' по разным направлениям и услугам · открыты прямо под карточкой</span></div>' +
           '</div>' +
           '<button type="button" class="rc-ir-close" data-rv-collapse>Свернуть ×</button>' +
         '</div>' +
@@ -1371,7 +1371,7 @@
       setInlineOpen(card, true);
       if (panel.getAttribute('data-loaded') === '1') return;
       if (revCache[slug]) { renderInlineReviews(panel, revCache[slug]); return; }
-      panel.innerHTML = '<div class="rc-ir-loading">Загружаем отзывы по ВНЖ…</div>';
+      panel.innerHTML = '<div class="rc-ir-loading">Загружаем отзывы клиентов…</div>';
       fetch('/api/reviews/' + encodeURIComponent(slug)).then(function (r) { return r.json(); }).then(function (data) {
         if (data && data.reviews) {
           revCache[slug] = data;
